@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create / Edit Instructor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h2 th:text="${instructor.id != null} ? 'Edit Instructor' : 'Create Instructor'"></h2>
+
+    <form th:action="@{/instructors/save}" th:object="${instructor}" method="post" enctype="multipart/form-data">
+        <input type="hidden" th:if="${instructor.id != null}" th:field="*{id}"/>
+
+        <div class="mb-3">
+            <label class="form-label">First Name</label>
+            <input type="text" th:field="*{firstName}" class="form-control" required/>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Last Name</label>
+            <input type="text" th:field="*{lastName}" class="form-control" required/>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" th:field="*{email}" class="form-control"/>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            <input type="text" th:field="*{phoneNumber}" class="form-control"/>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Photo</label>
+            <input type="file" name="photoFile" class="form-control"/>
+            <div th:if="${instructor.photo != null}" class="mt-2">
+                <img th:src="@{'/images/' + ${instructor.photo}}" width="120"/>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/instructors" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
